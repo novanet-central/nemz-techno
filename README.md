@@ -18,13 +18,13 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+A betűk (Big Shoulders Display, Archivo) az `app/fonts` könyvtárból, [`next/font/local`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) segítségével töltődnek be.
 
 ## Kapcsolatfelvételi űrlap
 
 Másold a [.env.example](./.env.example) fájlt `.env.local` néven, majd add meg az értékeket a célkörnyezethez. A titkos változókat kizárólag a telepítési szolgáltató titkos környezeti változóiban tárold; ne add őket a repositoryhoz.
 
-- A lábléc közösségi linkjeihez állítsd be a `NEXT_PUBLIC_FACEBOOK_URL` és `NEXT_PUBLIC_TWITTER_URL` teljes, `https://` kezdetű URL-jét. Az üres vagy érvénytelen értékhez nem jelenik meg link.
+- A lábléc közösségi linkjeihez állítsd be a `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_FACEBOOK_URL` és `NEXT_PUBLIC_TWITTER_URL` teljes, `https://` kezdetű URL-jét. Az üres vagy érvénytelen értékhez nem jelenik meg link.
 - A `CONTACT_ALLOWED_ORIGIN` a helyi fejlesztéshez `http://localhost:3000`, élesben `https://www.nemzetitechnokrata.hu`.
 - A Gmail API-t engedélyezni kell a Google Cloud projektben. A `GOOGLE_OAUTH_REFRESH_TOKEN` a `CONTACT_SENDER_EMAIL` postaládához kiadott, offline OAuth token legyen, amely csak a `https://www.googleapis.com/auth/gmail.send` scope-ot kapta.
 - A `CONTACT_SENDER_EMAIL` csak olyan cím lehet, amelyről a hitelesített Google-fiók küldhet levelet.

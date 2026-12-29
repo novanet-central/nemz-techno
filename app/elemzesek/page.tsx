@@ -9,9 +9,12 @@ import { getPublishedBlogPostPreviews } from "@/app/lib/blog";
 import {
   formatCategory,
   getBlogPostPath,
+  getFrequentCategories,
   matchesCategory,
 } from "@/app/lib/blog-shared";
 import { absoluteUrl, organizationId, organizationName } from "@/app/lib/site";
+
+const FILTER_TOPICS = 9;
 
 type AnalysesPageProps = PageProps<"/elemzesek">;
 
@@ -49,7 +52,6 @@ export default function AnalysesPage({
 
       <main>
         <section className="archive-intro">
-          <p className="eyebrow">PUBLIKÁCIÓK / ARCHÍVUM</p>
           <h1>Elemzések</h1>
           <p>
             Nemzetközi folyamatok, stratégiai összefüggések és magyar
@@ -57,8 +59,8 @@ export default function AnalysesPage({
           </p>
         </section>
 
-        <section className="archive section" id="elemzesek">
-          <Suspense fallback={<p className="archive-loading">ELEMZÉSEK BETÖLTÉSE…</p>}>
+        <section id="elemzesek" aria-label="Elemzések időrendben">
+          <Suspense fallback={<p className="status-line">Elemzések betöltése…</p>}>
             <FilteredAnalysisArchive searchParams={searchParams} />
           </Suspense>
         </section>
@@ -84,6 +86,11 @@ async function FilteredAnalysisArchive({
         analysis.categories.some((category) => matchesCategory(category, selectedTopic)),
       )
     : analyses;
+  const frequentTopics = getFrequentCategories(analyses, FILTER_TOPICS);
+  const topics =
+    selectedTopic && !frequentTopics.some((topic) => matchesCategory(topic, selectedTopic))
+      ? [selectedTopic, ...frequentTopics]
+      : frequentTopics;
   const archiveSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -110,13 +117,25 @@ async function FilteredAnalysisArchive({
   return (
     <>
       <JsonLd data={archiveSchema} />
-      {selectedTopic && (
-        <div className="archive-filter">
-          <p><span>AKTÍV SZŰRŐ</span>{formatCategory(selectedTopic)}</p>
-          <Link href="/elemzesek">SZŰRÉS TÖRLÉSE <span>→</span></Link>
-        </div>
+      {topics.length > 0 && (
+        <nav className="topic-filter" aria-label="Szűrés téma szerint">
+          <Link href="/elemzesek" aria-current={selectedTopic ? undefined : "page"}>
+            Minden téma
+          </Link>
+          {topics.map((topic) => (
+            <Link
+              aria-current={
+                selectedTopic && matchesCategory(topic, selectedTopic) ? "page" : undefined
+              }
+              href={`/elemzesek?tema=${encodeURIComponent(topic)}`}
+              key={topic}
+            >
+              {formatCategory(topic)}
+            </Link>
+          ))}
+        </nav>
       )}
-      <AnalysisArchive analyses={filteredAnalyses} />
+      <AnalysisArchive analyses={filteredAnalyses} key={selectedTopic ?? "osszes"} />
     </>
   );
 }

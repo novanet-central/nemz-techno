@@ -81,6 +81,11 @@ function MarkdownSegment({ content }: { content: string }) {
             </a>
           );
         },
+        table: ({ children }) => (
+          <div className="table-scroll">
+            <table>{children}</table>
+          </div>
+        ),
       }}
     >
       {content}

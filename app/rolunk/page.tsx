@@ -5,6 +5,30 @@ import { SiteFooter } from "@/app/components/SiteFooter";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { absoluteUrl, organizationId, organizationName } from "@/app/lib/site";
 
+const topics = [
+  { label: "Geopolitika", filter: "Geopolitika" },
+  { label: "Európai Unió", filter: "Európai Unió" },
+  { label: "Energiabiztonság", filter: "Energiabiztonság" },
+  { label: "Gazdasági szuverenitás", filter: "Gazdasági szuverenitás" },
+  { label: "Közép-Európa", filter: "Közép-Európa" },
+  { label: "Védelem és stratégia", filter: "Védelmi stratégia" },
+];
+
+const methodSteps = [
+  {
+    title: "Feltárunk",
+    text: "Elsődleges és többoldalú forrásokat vetünk össze.",
+  },
+  {
+    title: "Összevetünk",
+    text: "Az eseményt a tágabb politikai, gazdasági és intézményi térben értelmezzük.",
+  },
+  {
+    title: "Következtetünk",
+    text: "Megnevezzük a magyar stratégiai relevanciát és az ismert bizonytalanságokat.",
+  },
+];
+
 export const metadata: Metadata = {
   title: "A műhelyről",
   description:
@@ -49,8 +73,7 @@ export default function AboutPage() {
       <main>
         <JsonLd data={aboutSchema} />
         <section className="about-intro">
-          <p className="eyebrow">A MŰHELYRŐL</p>
-          <h1>Stratégiai gondolkodás.<br /><em>Magyar nézőpontból.</em></h1>
+          <h1>Stratégiai gondolkodás. Magyar nézőpontból.</h1>
           <p>
             A Nemzeti Technokrata Műhely független szerkesztőségi kezdeményezés.
             A magyar stratégiai mozgásteret tárgyilagosan, pártpolitikai
@@ -58,12 +81,9 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="about-purpose">
-          <div>
-            <p className="eyebrow">01 / MIÉRT LÉTEZÜNK</p>
-            <h2>Nem hangulatot<br />keltünk. <em>Értelmezünk.</em></h2>
-          </div>
-          <div className="about-purpose-copy">
+        <section className="about-block">
+          <h2>Nem hangulatot keltünk. Értelmezünk.</h2>
+          <div className="about-copy">
             <p>
               A nemzetközi folyamatok értelmezéséhez nem elegendő a napi
               hírek követése. Az események mögött működő gazdasági,
@@ -76,17 +96,43 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="about-purpose about-topics">
+        <section className="about-tenets" aria-label="Alapelvek">
+          <p>A magyar érdek nem hangulatkérdés.</p>
+          <p>A szuverenitás nem jelszó. Működőképesség.</p>
+        </section>
+
+        <section className="about-block about-method" id="modszer">
           <div>
-            <p className="eyebrow">02 / TÉMÁINK</p>
-            <h2>Azok a kérdések,<br />amelyek <em>alakítják</em><br />a mozgásteret.</h2>
+            <h2>Így dolgozunk</h2>
+            <p className="about-copy">
+              A tények, a források és a következtetések nem ugyanazt jelentik.
+              Munkánkban ezeket minden esetben elkülönítjük.
+            </p>
           </div>
-          <div className="about-topics-list">
-            <Link href="/elemzesek?tema=GEOPOLITIKA">GEOPOLITIKA <span>→</span></Link>
-            <Link href="/elemzesek?tema=EURÓPAI%20UNIÓ">EURÓPAI UNIÓ <span>→</span></Link>
-            <Link href="/elemzesek?tema=ENERGIABIZTONSÁG">ENERGIABIZTONSÁG <span>→</span></Link>
-            <Link href="/elemzesek?tema=KÖZÉP-EURÓPA">KÖZÉP-EURÓPA <span>→</span></Link>
-          </div>
+          <ol className="method-steps">
+            {methodSteps.map((step, index) => (
+              <li key={step.title}>
+                <span aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="about-block" id="temak">
+          <h2>Azok a kérdések, amelyek alakítják a mozgásteret</h2>
+          <ul className="about-topics-list">
+            {topics.map((topic) => (
+              <li key={topic.label}>
+                <Link href={`/elemzesek?tema=${encodeURIComponent(topic.filter)}`}>
+                  {topic.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 

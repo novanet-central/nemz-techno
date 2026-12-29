@@ -7,6 +7,7 @@ import { ArticleShareLinks } from "@/app/components/ArticleShareLinks";
 import { JsonLd } from "@/app/components/JsonLd";
 import { SiteFooter } from "@/app/components/SiteFooter";
 import { SiteHeader } from "@/app/components/SiteHeader";
+import { TitleText } from "@/app/components/TitleText";
 import {
   getPublishedBlogPost,
   getRelatedPublishedBlogPostPreviews,
@@ -76,7 +77,7 @@ export default function AnalysisPage(props: AnalysisPageProps) {
       <SiteHeader activePage="analyses" />
 
       <main>
-        <Suspense fallback={<p className="archive-loading">ELEMZÉS BETÖLTÉSE…</p>}>
+        <Suspense fallback={<p className="status-line">Elemzés betöltése…</p>}>
           <AnalysisContent {...props} />
         </Suspense>
       </main>
@@ -125,36 +126,37 @@ async function AnalysisContent({ params }: AnalysisPageProps) {
     <article>
       <JsonLd data={articleSchema} />
       <header className="article-header">
-        <Link className="article-back" href="/elemzesek">← ELEMZÉSEKHEZ</Link>
+        <Link className="article-back" href="/elemzesek">Összes elemzés</Link>
+        <h1><TitleText>{post.title}</TitleText></h1>
         <div className="article-meta">
-          <span>{formatCategories(post.categories) || "Elemzés"}</span>
           <time dateTime={post.created_at}>{formatPostDate(post.created_at)}</time>
           <span>{getReadingTime(post.text)}</span>
         </div>
-        <h1>{post.title}</h1>
-        <p>{post.intro}</p>
       </header>
 
       <div className={`article-layout${relatedPosts.length === 0 ? " article-layout-wide" : ""}`}>
         <div className="article-body">
+          <p className="article-lede">{post.intro}</p>
           <ArticleMarkdown content={post.text} />
+          {post.categories.length > 0 && (
+            <p className="article-topics">Témák: {formatCategories(post.categories)}</p>
+          )}
           <ArticleShareLinks articleUrl={articleUrl} title={post.title} />
         </div>
 
         {relatedPosts.length > 0 && (
           <aside className="article-aside">
-            <section>
-              <p className="eyebrow">KAPCSOLÓDÓ ELEMZÉSEK</p>
-              <div className="related-analyses">
-                {relatedPosts.map((related) => (
-                  <Link href={getBlogPostPath(related)} key={related.id}>
-                    <span>{formatPostDate(related.created_at)}</span>
+            <h2>Kapcsolódó elemzések</h2>
+            <ul className="related-analyses">
+              {relatedPosts.map((related) => (
+                <li key={related.id}>
+                  <Link href={getBlogPostPath(related)}>
+                    <time dateTime={related.created_at}>{formatPostDate(related.created_at)}</time>
                     {related.title}
-                    <i aria-hidden="true">↗</i>
                   </Link>
-                ))}
-              </div>
-            </section>
+                </li>
+              ))}
+            </ul>
           </aside>
         )}
       </div>

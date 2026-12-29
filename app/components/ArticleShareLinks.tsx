@@ -18,7 +18,7 @@ export function ArticleShareLinks({
       href: shareUrl("https://www.facebook.com/sharer/sharer.php", {
         u: articleUrl,
       }),
-      label: "FACEBOOK",
+      label: "Facebook",
     },
     {
       href: shareUrl("https://x.com/intent/post", {
@@ -30,25 +30,23 @@ export function ArticleShareLinks({
       href: shareUrl("https://www.linkedin.com/sharing/share-offsite/", {
         url: articleUrl,
       }),
-      label: "LINKEDIN",
+      label: "LinkedIn",
     },
   ];
 
   return (
     <section className="article-share" aria-labelledby="article-share-heading">
-      <p id="article-share-heading">MEGOSZTÁS</p>
-      <div>
-        {shareLinks.map((link) => (
-          <a
-            href={link.href}
-            key={link.label}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {link.label} <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
+      <p id="article-share-heading">Megosztás</p>
+      {shareLinks.map((link) => (
+        <a
+          href={link.href}
+          key={link.label}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {link.label}
+        </a>
+      ))}
     </section>
   );
 }

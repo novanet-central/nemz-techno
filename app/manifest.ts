@@ -4,17 +4,17 @@ import { organizationName, siteDescription } from "@/app/lib/site";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: organizationName,
-    short_name: "NTM",
+    short_name: "NT",
     description: siteDescription,
     start_url: "/",
     display: "standalone",
-    background_color: "#f4f1ea",
-    theme_color: "#941f2b",
+    background_color: "#101014",
+    theme_color: "#101014",
     lang: "hu",
     icons: [
       {
         src: "/icon.png",
-        sizes: "256x256",
+        sizes: "512x512",
         type: "image/png",
       },
     ],

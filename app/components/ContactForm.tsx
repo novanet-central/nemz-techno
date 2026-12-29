@@ -173,7 +173,7 @@ export function ContactForm({ turnstileSiteKey }: ContactFormProps) {
       <form className="contact-form" onSubmit={handleSubmit}>
         <div className="contact-fields">
           <label htmlFor="contact-email">
-            E-MAIL CÍM
+            E-mail-cím
             <input
               id="contact-email"
               name="email"
@@ -185,7 +185,7 @@ export function ContactForm({ turnstileSiteKey }: ContactFormProps) {
             />
           </label>
           <label htmlFor="contact-phone">
-            TELEFONSZÁM
+            Telefonszám
             <input
               id="contact-phone"
               name="phone"
@@ -197,7 +197,7 @@ export function ContactForm({ turnstileSiteKey }: ContactFormProps) {
             />
           </label>
           <label className="contact-message" htmlFor="contact-message">
-            ÜZENET
+            Üzenet
             <textarea
               id="contact-message"
               name="message"
@@ -208,7 +208,7 @@ export function ContactForm({ turnstileSiteKey }: ContactFormProps) {
             />
           </label>
           <label className="contact-honeypot" htmlFor="contact-website">
-            WEBOLDAL
+            Weboldal
             <input
               id="contact-website"
               name="website"
@@ -228,7 +228,7 @@ export function ContactForm({ turnstileSiteKey }: ContactFormProps) {
             {formAvailable ? statusMessage : "A kapcsolatfelvétel jelenleg nem elérhető."}
           </p>
           <button type="submit" disabled={!formAvailable || !turnstileToken || isSubmitting}>
-            {isSubmitting ? "KÜLDÉS…" : "ÜZENET KÜLDÉSE"} <span>→</span>
+            {isSubmitting ? "Küldés…" : "Üzenet küldése"}
           </button>
         </div>
       </form>

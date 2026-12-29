@@ -1,10 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnalysisCard } from "@/app/components/AnalysisCard";
-import type { BlogPostPreview } from "@/app/lib/blog-shared";
+import { AnalysisBand } from "@/app/components/AnalysisBand";
+import { formatPostMonth, type BlogPostPreview } from "@/app/lib/blog-shared";
 
 const MOBILE_BREAKPOINT = 820;
+
+function groupByMonth(analyses: BlogPostPreview[]) {
+  const months: Array<{ analyses: BlogPostPreview[]; label: string }> = [];
+
+  for (const analysis of analyses) {
+    const label = formatPostMonth(analysis.created_at);
+    const currentMonth = months.at(-1);
+
+    if (currentMonth?.label === label) {
+      currentMonth.analyses.push(analysis);
+    } else {
+      months.push({ analyses: [analysis], label });
+    }
+  }
+
+  return months;
+}
 
 type AnalysisArchiveProps = {
   analyses: BlogPostPreview[];
@@ -32,23 +49,24 @@ export function AnalysisArchive({ analyses }: AnalysisArchiveProps) {
   return (
     <>
       {visibleAnalyses.length > 0 ? (
-        <div className="analysis-grid">
-          {visibleAnalyses.map((analysis, index) => (
-            <AnalysisCard
-              analysis={analysis}
-              index={firstItemIndex + index}
-              key={analysis.id}
-            />
-          ))}
-        </div>
+        groupByMonth(visibleAnalyses).map((month) => (
+          <section key={month.label}>
+            <h2 className="month-heading">{month.label}</h2>
+            <ol className="bands">
+              {month.analyses.map((analysis) => (
+                <AnalysisBand analysis={analysis} heading="h3" key={analysis.id} showYear={false} />
+              ))}
+            </ol>
+          </section>
+        ))
       ) : (
-        <p className="archive-loading">JELENLEG NINCS PUBLIKÁLT ELEMZÉS.</p>
+        <p className="status-line">Ebben a témában még nincs elemzés.</p>
       )}
 
       {totalPages > 1 && (
-        <nav className="analysis-pagination" aria-label="Elemzések lapozása">
+        <nav className="pagination" aria-label="Elemzések lapozása">
           <p>
-            OLDAL <strong>{activePage}</strong> / {totalPages}
+            {activePage}. oldal a {totalPages}-ből
           </p>
           <div>
             <button
@@ -56,7 +74,7 @@ export function AnalysisArchive({ analyses }: AnalysisArchiveProps) {
               onClick={() => setCurrentPage((page) => page - 1)}
               disabled={activePage === 1}
             >
-              ← ELŐZŐ
+              Előző
             </button>
             {Array.from({ length: totalPages }, (_, index) => {
               const page = index + 1;
@@ -69,7 +87,7 @@ export function AnalysisArchive({ analyses }: AnalysisArchiveProps) {
                   key={page}
                   onClick={() => setCurrentPage(page)}
                 >
-                  {String(page).padStart(2, "0")}
+                  {page}
                 </button>
               );
             })}
@@ -78,7 +96,7 @@ export function AnalysisArchive({ analyses }: AnalysisArchiveProps) {
               onClick={() => setCurrentPage((page) => page + 1)}
               disabled={activePage === totalPages}
             >
-              KÖVETKEZŐ →
+              Következő
             </button>
           </div>
         </nav>

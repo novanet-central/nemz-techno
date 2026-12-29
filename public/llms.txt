@@ -6,9 +6,9 @@ Az oldal nyilvánosan hozzáférhető tartalmát keresési, idézési és össze
 
 ## Elsődleges oldalak
 
-- [Kezdőlap](https://www.nemzetitechnokrata.hu/): A műhely küldetése és a friss elemzések.
+- [Kezdőlap](https://www.nemzetitechnokrata.hu/): A legfrissebb elemzések és az üzenetküldés.
 - [Elemzések](https://www.nemzetitechnokrata.hu/elemzesek): Publikált geopolitikai és stratégiai elemzések archívuma.
-- [A műhelyről](https://www.nemzetitechnokrata.hu/rolunk): Küldetés és tematikus fókusz.
+- [A műhelyről](https://www.nemzetitechnokrata.hu/rolunk): Küldetés, módszer és tematikus fókusz.
 - [Sitemap](https://www.nemzetitechnokrata.hu/sitemap.xml): Az indexelhető oldalak teljes gépi listája.
 
 ## Tartalmi fókusz

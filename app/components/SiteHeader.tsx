@@ -8,34 +8,30 @@ type SiteHeaderProps = {
 };
 
 const navigationItems: Array<{ href: string; label: string; page?: ActivePage }> = [
-  { href: "/", label: "KEZDŐLAP", page: "home" },
-  { href: "/elemzesek", label: "ELEMZÉSEK", page: "analyses" },
-  { href: "/#temak", label: "TÉMÁK" },
-  { href: "/#modszer", label: "MÓDSZERTAN" },
-  { href: "/rolunk", label: "RÓLUNK", page: "about" },
+  { href: "/elemzesek", label: "Elemzések", page: "analyses" },
+  { href: "/rolunk", label: "Rólunk", page: "about" },
 ];
 
 export function SiteHeader({ activePage }: SiteHeaderProps) {
   return (
     <header className="site-header">
-      <Link className="wordmark" href="/" aria-label="Nemzeti Technokrata Műhely kezdőlap">
-        <Image className="logo-mark" src="/ntm-symbol.svg" alt="" width={32} height={32} priority />
-        <span className="wordmark-type">
-          NEMZETI
-          <b>TECHNOKRATA</b>
-          <i>MŰHELY</i>
-        </span>
+      <Link className="wordmark" href="/" aria-label="Nemzeti Technokrata kezdőlap">
+        <Image src="/nt-jel.svg" alt="" width={32} height={30} loading="eager" />
+        <span className="wordmark-type">Nemzeti Technokrata</span>
       </Link>
       <nav className="main-nav" aria-label="Fő navigáció">
         {navigationItems.map((item) => (
-          <Link className={item.page === activePage ? "active" : undefined} href={item.href} key={item.label}>
+          <Link
+            aria-current={item.page === activePage ? "page" : undefined}
+            className={item.page === activePage ? "active" : undefined}
+            href={item.href}
+            key={item.label}
+          >
             {item.label}
           </Link>
         ))}
+        <Link className="nav-contact" href="/#kapcsolat">Üzenet</Link>
       </nav>
-      <Link className="header-contact" href="/#kapcsolat">
-        KAPCSOLAT <span aria-hidden="true">↗</span>
-      </Link>
     </header>
   );
 }

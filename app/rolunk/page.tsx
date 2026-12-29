@@ -81,47 +81,6 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="about-block">
-          <h2>Nem hangulatot keltünk. Értelmezünk.</h2>
-          <div className="about-copy">
-            <p>
-              A nemzetközi folyamatok értelmezéséhez nem elegendő a napi
-              hírek követése. Az események mögött működő gazdasági,
-              intézményi és biztonságpolitikai összefüggéseket is látni kell.
-            </p>
-            <p>
-              Munkánk célja, hogy ezekből a folyamatokból világos, magyar
-              szempontból is értelmezhető következtetések szülessenek.
-            </p>
-          </div>
-        </section>
-
-        <section className="about-tenets" aria-label="Alapelvek">
-          <p>A magyar érdek nem hangulatkérdés.</p>
-          <p>A szuverenitás nem jelszó. Működőképesség.</p>
-        </section>
-
-        <section className="about-block about-method" id="modszer">
-          <div>
-            <h2>Így dolgozunk</h2>
-            <p className="about-copy">
-              A tények, a források és a következtetések nem ugyanazt jelentik.
-              Munkánkban ezeket minden esetben elkülönítjük.
-            </p>
-          </div>
-          <ol className="method-steps">
-            {methodSteps.map((step, index) => (
-              <li key={step.title}>
-                <span aria-hidden="true">{index + 1}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
         <section className="about-block" id="temak">
           <h2>Azok a kérdések, amelyek alakítják a mozgásteret</h2>
           <ul className="about-topics-list">

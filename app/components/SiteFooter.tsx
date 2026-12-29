@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,6 +29,17 @@ function getSocialLink(
   }
 }
 
+/* Óránként frissül, így évváltáskor újratelepítés nélkül is átvált. */
+async function CurrentYear() {
+  "use cache";
+  cacheLife("hours");
+
+  return new Intl.DateTimeFormat("en", {
+    timeZone: "Europe/Budapest",
+    year: "numeric",
+  }).format(new Date());
+}
+
 export function SiteFooter() {
   const socialLinks = [
     getSocialLink(process.env.NEXT_PUBLIC_YOUTUBE_URL, "YouTube"),
@@ -52,7 +64,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Nemzeti Technokrata, Budapest</span>
+        <span>© <CurrentYear /> Nemzeti Technokrata, Budapest</span>
         <Link href="/#adatkezeles">Adatkezelés</Link>
         <Link href="/#jogi">Jogi nyilatkozat</Link>
       </div>

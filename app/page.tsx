@@ -64,12 +64,7 @@ export default function Home() {
           <div className="contact-copy">
             <h2>Üzenjen nekünk</h2>
             <p>
-              Kérdése, témajavaslata vagy forrása van? Írjon az űrlapon, vagy
-              közvetlenül a{" "}
-              <a href="mailto:szerkesztoseg@nemzetitechnokrata.hu">
-                szerkesztoseg@nemzetitechnokrata.hu
-              </a>{" "}
-              címre.
+              Kérdése, témajavaslata vagy forrása van? Írjon bátran.
             </p>
           </div>
           <ContactForm

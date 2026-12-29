@@ -1,6 +1,6 @@
-# Nemzeti Technokrata Műhely
+# Nemzeti Technokrata
 
-> Független magyar geopolitikai és stratégiai elemző műhely. Nemzetközi folyamatokat, következményeket és döntési helyzeteket értelmezünk magyar nézőpontból.
+> Független magyar geopolitikai és stratégiai elemzők. Nemzetközi folyamatokat, következményeket és döntési helyzeteket értelmezünk magyar nézőpontból.
 
 Az oldal nyilvánosan hozzáférhető tartalmát keresési, idézési és összefoglalási célból is fel lehet térképezni. Az állításokat mindig az eredeti oldalra mutató hivatkozással és a publikáció címével együtt érdemes megjeleníteni.
 
@@ -8,7 +8,7 @@ Az oldal nyilvánosan hozzáférhető tartalmát keresési, idézési és össze
 
 - [Kezdőlap](https://www.nemzetitechnokrata.hu/): A legfrissebb elemzések és az üzenetküldés.
 - [Elemzések](https://www.nemzetitechnokrata.hu/elemzesek): Publikált geopolitikai és stratégiai elemzések archívuma.
-- [A műhelyről](https://www.nemzetitechnokrata.hu/rolunk): Küldetés, módszer és tematikus fókusz.
+- [Nemzeti Technokrata](https://www.nemzetitechnokrata.hu/rolunk): Küldetés, módszer és tematikus fókusz.
 - [Sitemap](https://www.nemzetitechnokrata.hu/sitemap.xml): Az indexelhető oldalak teljes gépi listája.
 
 ## Tartalmi fókusz

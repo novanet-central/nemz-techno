@@ -30,9 +30,9 @@ const methodSteps = [
 ];
 
 export const metadata: Metadata = {
-  title: "A műhelyről",
+  title: "Nemzeti Technokrata",
   description:
-    "A Nemzeti Technokrata Műhely küldetése, elemzési szemlélete és geopolitikai-stratégiai fókuszterületei.",
+    "A Nemzeti Technokrata küldetése, elemzési szemlélete és geopolitikai-stratégiai fókuszterületei.",
   alternates: {
     canonical: "/rolunk",
   },
@@ -41,15 +41,15 @@ export const metadata: Metadata = {
     locale: "hu_HU",
     url: "/rolunk",
     siteName: organizationName,
-    title: "A műhelyről",
+    title: "Nemzeti Technokrata",
     description:
-      "A Nemzeti Technokrata Műhely küldetése, elemzési szemlélete és geopolitikai-stratégiai fókuszterületei.",
+      "A Nemzeti Technokrata küldetése, elemzési szemlélete és geopolitikai-stratégiai fókuszterületei.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "A műhelyről",
+    title: "Nemzeti Technokrata",
     description:
-      "A Nemzeti Technokrata Műhely küldetése, elemzési szemlélete és geopolitikai-stratégiai fókuszterületei.",
+      "A Nemzeti Technokrata küldetése, elemzési szemlélete és geopolitikai-stratégiai fókuszterületei.",
     images: ["/opengraph-image"],
   },
 };
@@ -59,7 +59,7 @@ export default function AboutPage() {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "@id": `${absoluteUrl("/rolunk")}#about`,
-    name: "A Nemzeti Technokrata Műhelyről",
+    name: "A Nemzeti Technokratáról",
     description: metadata.description,
     url: absoluteUrl("/rolunk"),
     inLanguage: "hu-HU",
@@ -75,7 +75,7 @@ export default function AboutPage() {
         <section className="about-intro">
           <h1>Stratégiai gondolkodás. Magyar nézőpontból.</h1>
           <p>
-            A Nemzeti Technokrata Műhely független szerkesztőségi kezdeményezés.
+            A Nemzeti Technokrata egy független kezdeményezés.
             A magyar stratégiai mozgásteret tárgyilagosan, pártpolitikai
             kötöttségek nélkül vizsgáljuk.
           </p>

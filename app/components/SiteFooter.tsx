@@ -52,7 +52,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Nemzeti Technokrata Műhely, Budapest</span>
+        <span>© 2026 Nemzeti Technokrata, Budapest</span>
         <Link href="/#adatkezeles">Adatkezelés</Link>
         <Link href="/#jogi">Jogi nyilatkozat</Link>
       </div>
